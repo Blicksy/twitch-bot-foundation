@@ -1,31 +1,44 @@
 {
-	"compatibility_date": "2025-10-08",
-	"main": "src/server/index.ts",
-	"name": "twitch-bot-foundation",
-	"migrations": [
-		{
-			"new_sqlite_classes": ["Chat"],
-			"tag": "v1"
-		}
-	],
-	"assets": {
-		"directory": "./public",
-		"binding": "ASSETS",
-		"not_found_handling": "single-page-application"
-	},
-	"build": {
-		"command": "esbuild src/client/index.tsx --bundle --splitting --format=esm --platform=browser --outdir=public/dist"
-	},
-	"durable_objects": {
-		"bindings": [
-			{
-				"class_name": "Chat",
-				"name": "Chat"
-			}
-		]
-	},
-	"observability": {
-		"enabled": true
-	},
-	"upload_source_maps": true
+  "compatibility_date": "2025-10-08",
+  "main": "src/server/index.ts",
+  "name": "twitch-bot-foundation",
+  "vars": {
+    "TWITCH_USERNAME": "blicksyy",
+    "CHANNELS": "buygilded,cookingwithbeta,tini_1135,neeisneedonut,lebronis237,shlumbiz,splaterd_,flewbtw,mrborgel,piratelol1,amifocused,1ghostpulse",
+    "COOLDOWN_SECONDS": "240"
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": [
+        "Chat"
+      ],
+      "tag": "v1"
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "build": {
+    "command": "esbuild src/client/index.tsx --bundle --splitting --format=esm --platform=browser --outdir=public/dist"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "Chat",
+        "name": "Chat"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "upload_source_maps": true
 }
